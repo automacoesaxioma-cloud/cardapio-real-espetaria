@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cardápio Digital | Real Espetaria — Hortolândia</title>
+  <meta name="description" content="Peça espetinhos na brasa, espetos gourmet, doces e porções na Real Espetaria em Hortolândia (Jd. Nossa Sra. de Fátima / Rosolem). Envie seu pedido direto pelo WhatsApp ou peça pelo iFood." />
+  <link rel="icon" href="img/logo.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Real Espetaria",
+    "servesCuisine": ["Churrasco", "Espetinhos", "Brasileira"],
+    "telephone": "+55-19-97415-2551",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Sérgio do Carmo Moura, 125",
+      "addressLocality": "Hortolândia",
+      "addressRegion": "SP",
+      "postalCode": "13185-423",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "17:30",
+        "closes": "22:00"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f0d0b;
+      --surface: #181411;
+      --surface-2: #221c17;
+      --border: #2e261f;
+      --ink: #faf6f0;
+      --muted: #b5aba0;
+      --amber: #f59e0b;
+      --fire: #dc2626;
+      --whatsapp: #25d366;
+      --ifood: #ea1d2c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 96px;
+      line-height: 1.45;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15,13,11,0.55) 0%, rgba(15,13,11,0.92) 72%, var(--bg) 100%),
+                  url('img/hero.jpg') center/cover no-repeat;
+      padding: 24px 16px 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid rgba(245,158,11,0.5);
+      flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(24,20,17,0.88);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    .dot.closed { background: #ef4444; }
+    .pill.ifood {
+      background: var(--ifood);
+      border-color: var(--ifood);
+      color: #fff;
+      margin-left: auto;
+    }
+    .pill.ifood:hover { filter: brightness(1.08); }
+
+    /* Search & Tabs */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15,13,11,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px 12px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--amber); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tab-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #120e0a;
+    }
+
+    /* Sections & Cards */
+    main { padding: 8px 16px 24px; }
+    .cat-section { margin-top: 24px; scroll-margin-top: 112px; }
+    .cat-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 116px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 16px;
+      background-size: cover;
+      background-position: center;
+    }
+    .cat-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,13,11,0.15) 0%, rgba(15,13,11,0.88) 100%);
+    }
+    .cat-banner-inner { position: relative; z-index: 1; }
+    .cat-banner h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .cat-banner p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .items-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-card.in-cart { border-color: rgba(245,158,11,0.65); background: var(--surface-2); }
+    .item-info { min-width: 0; }
+    .item-name { font-size: 15px; font-weight: 700; margin: 0; }
+    .item-desc { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .item-price { font-size: 14px; font-weight: 700; color: var(--amber); margin-top: 5px; }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-step {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-step.add {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #120e0a;
+    }
+    .qty-num { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
+
+    /* Bebidas info card */
+    .info-card {
+      background: var(--surface);
+      border: 1px dashed rgba(245,158,11,0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .info-card strong { color: var(--ink); }
+
+    /* Fixed Bottom Bar */
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      background: rgba(24,20,17,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: none;
+    }
+    .cart-bar.visible { display: block; }
+    .cart-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cart-summary { font-size: 13px; color: var(--muted); }
+    .cart-summary strong { display: block; font-size: 17px; color: var(--ink); }
+    .btn-primary {
+      background: var(--whatsapp);
+      color: #072410;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px 18px 28px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .btn-close {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .cart-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--amber); border-color: var(--amber); color: #120e0a; }
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 12px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .ifood-alt {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .ifood-alt strong { color: #ff5c67; }
+    .err-msg { color: #f87171; font-size: 13px; margin-bottom: 8px; display: none; }
+    .empty-search { text-align: center; padding: 36px 12px; color: var(--muted); display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand-row">
+        <img class="brand-logo" src="img/logo.jpg" alt="Real Espetaria" />
+        <div>
+          <h1 class="brand-title">Real Espetaria</h1>
+          <p class="brand-sub">R. Sérgio do Carmo Moura, 125 • Jd. Nossa Sra. de Fátima (Rosolem) • Hortolândia</p>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="pill" id="open-status"><span class="dot" id="open-dot"></span><span id="open-text">Ter a Sáb • 17:30 às 22:00</span></span>
+        <span class="pill">🔥 +30 sabores na brasa</span>
+        <a class="pill ifood" id="ifood-top" href="https://www.ifood.com.br/busca?q=Real%20Espetaria%20Hortolandia" target="_blank" rel="noopener">Pedir pelo iFood</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-nav">
+    <div class="wrap">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Buscar espetinho, porção ou sabor..." autocomplete="off" />
+      </div>
+      <nav class="tabs" id="cat-tabs">
+        <a class="tab-btn active" href="#cat-tradicionais">Tradicionais</a>
+        <a class="tab-btn" href="#cat-gourmet">Gourmet &amp; Especiais</a>
+        <a class="tab-btn" href="#cat-doces">Espetos Doces</a>
+        <a class="tab-btn" href="#cat-porcoes">Porções</a>
+        <a class="tab-btn" href="#cat-bebidas">Bebidas &amp; Chopp</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap" id="menu-root">
+    <div class="empty-search" id="empty-search">Nenhum item encontrado para essa busca.</div>
+  </main>
+
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary">
+        <span id="bar-count">0 itens</span>
+        <strong id="bar-total">R$ 0,00</strong>
+      </div>
+      <button class="btn-primary" id="open-cart-btn" type="button">Ver Pedido</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modal-title">Seu Pedido</h3>
+        <button class="btn-close" id="close-cart-btn" type="button" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="cart-list" id="cart-list"></div>
+
+      <div class="field">
+        <label for="obs-input">Observações do pedido (opcional)</label>
+        <input id="obs-input" type="text" placeholder="Ex.: sem farofa, carne bem passada, mandar limão..." />
+      </div>
+
+      <div class="field">
+        <label>Como deseja receber?</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-mode="entrega">Entrega (Delivery)</button>
+          <button type="button" class="seg-btn" data-mode="retirada">Retirar no Balcão</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nome-input">Seu nome *</label>
+        <input id="nome-input" type="text" placeholder="Digite seu nome" />
+      </div>
+
+      <div id="entrega-fields">
+        <div class="field">
+          <label for="end-input">Endereço completo (Rua, número e bairro) *</label>
+          <input id="end-input" type="text" placeholder="Ex.: Rua Exemplo, 123 - Jd. Rosolem" />
+        </div>
+        <div class="field">
+          <label for="comp-input">Complemento / Ponto de referência (opcional)</label>
+          <input id="comp-input" type="text" placeholder="Ex.: Casa 2, portão preto" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pag-select">Forma de pagamento</label>
+        <select id="pag-select">
+          <option value="Pix">Pix</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+
+      <div class="field" id="troco-field" style="display:none;">
+        <label for="troco-input">Troco para quanto?</label>
+        <input id="troco-input" type="text" placeholder="Ex.: Troco para R$ 50,00 (ou sem troco)" />
+      </div>
+
+      <div class="total-box">
+        <span>Subtotal</span>
+        <span id="modal-total">R$ 0,00</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);" id="taxa-note">Taxa de entrega a confirmar pelo WhatsApp conforme o bairro.</p>
+
+      <div class="err-msg" id="err-msg"></div>
+
+      <button class="btn-primary" id="send-wpp-btn" type="button" style="width:100%;">Enviar Pedido no WhatsApp</button>
+      <a class="ifood-alt" href="https://www.ifood.com.br/busca?q=Real%20Espetaria%20Hortolandia" target="_blank" rel="noopener">Prefere pedir pelo aplicativo? <strong>Abrir no iFood →</strong></a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUM = "5519974152551";
+
+    const CATEGORIES = [
+      {
+        id: "cat-tradicionais",
+        title: "Espetos Tradicionais",
+        subtitle: "Assados na brasa na hora",
+        banner: "img/tradicionais.jpg",
+        items: [
+          { id: "t-pao-alho", name: "Pão de Alho", price: 6.00 },
+          { id: "t-carne", name: "Carne", price: 10.00 },
+          { id: "t-frango", name: "Frango", price: 10.00 },
+          { id: "t-linguica", name: "Linguiça", price: 10.00 },
+          { id: "t-linguica-apim", name: "Linguiça Apimentada", price: 10.00 },
+          { id: "t-med-frango", name: "Medalhão de Frango", price: 10.00 },
+          { id: "t-tulipa", name: "Tulipa", price: 10.00 },
+          { id: "t-coracao", name: "Coração", price: 10.00 },
+          { id: "t-panceta", name: "Panceta", price: 10.00 },
+          { id: "t-lombo", name: "Lombo", price: 10.00 },
+          { id: "t-coalho", name: "Queijo Coalho", price: 10.00 },
+          { id: "t-cuiabana", name: "Linguiça Cuiabana", price: 12.00 },
+          { id: "t-kafta-queijo", name: "Kafta com Queijo", price: 12.00 }
+        ]
+      },
+      {
+        id: "cat-gourmet",
+        title: "Espetos Gourmet & Especiais",
+        subtitle: "Cortes nobres e medalhões recheados",
+        banner: "img/gourmet.jpg",
+        items: [
+          { id: "g-cost-bbq", name: "Costelinha Barbecue", price: 12.00 },
+          { id: "g-costela", name: "Costela", price: 12.00 },
+          { id: "g-kafta-costela", name: "Kafta Costela", price: 12.00 },
+          { id: "g-kafta-cat", name: "Kafta c/ Catupiry", price: 12.00 },
+          { id: "g-camarao", name: "Camarão", price: 12.00 },
+          { id: "g-med-carne", name: "Medalhão de Carne", price: 12.00 },
+          { id: "g-cordeiro", name: "Cordeiro", price: 13.00 },
+          { id: "g-med-mandioca", name: "Medalhão de Mandioca", price: 13.00 },
+          { id: "g-med-abobrinha", name: "Medalhão de Abobrinha", price: 13.00 },
+          { id: "g-med-quiabo", name: "Medalhão de Quiabo", price: 13.00 },
+          { id: "g-med-suino", name: "Medalhão Suíno", price: 13.50 },
+          { id: "g-yak-frango", name: "Yakitori de Frango", price: 13.50 },
+          { id: "g-misto", name: "Misto de Carne com Linguiça", price: 13.50 },
+          { id: "g-tulipa-cat", name: "Tulipa c/ Catupiry", price: 14.00 },
+          { id: "g-med-kafta", name: "Medalhão de Kafta", price: 14.00 },
+          { id: "g-fraldinha", name: "Fraldinha no Alho", price: 14.00 },
+          { id: "g-kafta-cost-q", name: "Kafta de Costela com Queijo", price: 14.00 },
+          { id: "g-yak-carne", name: "Yakitori de Carne", price: 14.00 },
+          { id: "g-cupim", name: "Cupim com Queijo", price: 15.50 },
+          { id: "g-picanha", name: "Picanha", price: 16.00 },
+          { id: "g-tilapia", name: "Tilápia", price: 17.00 },
+          { id: "g-med-coalho", name: "Medalhão de Queijo Coalho", price: 18.90 },
+          { id: "g-jacare", name: "Jacaré", price: 28.90 }
+        ]
+      },
+      {
+        id: "cat-doces",
+        title: "Espetos Doces",
+        subtitle: "Sobremesas direto da brasa",
+        banner: "img/farofa.jpg",
+        items: [
+          { id: "d-abacaxi", name: "Abacaxi com Canela", price: 13.00 },
+          { id: "d-romeu", name: "Romeu e Julieta", desc: "Queijo c/ goiabada e bacon", price: 13.00 },
+          { id: "d-mineirinho", name: "Mineirinho", desc: "Queijo c/ doce de leite e bacon", price: 13.00 },
+          { id: "d-churros", name: "Churros", price: 13.00 }
+        ]
+      },
+      {
+        id: "cat-porcoes",
+        title: "Porções",
+        subtitle: "6 unidades por porção, exceto onde indicado",
+        banner: "img/porcoes.jpg",
+        items: [
+          { id: "p-kibe", name: "Kibe com Queijo", desc: "6 unidades", price: 19.00 },
+          { id: "p-dadinho", name: "Dadinho de Tapioca (8 Unid)", desc: "8 unidades", price: 19.00 },
+          { id: "p-batata250", name: "Batata 250g", price: 19.00 },
+          { id: "p-bacalhau", name: "Bolinho de Bacalhau", desc: "6 unidades", price: 19.50 },
+          { id: "p-perola", name: "Pérola de Queijo", desc: "6 unidades", price: 19.50 },
+          { id: "p-costela", name: "Bolinho de Costela", desc: "6 unidades", price: 21.00 },
+          { id: "p-mandioca", name: "Bolinho de Mandioca c/ Queijo", desc: "6 unidades", price: 21.00 },
+          { id: "p-frango", name: "Bolinho de Frango c/ Requeijão", desc: "6 unidades", price: 21.00 },
+          { id: "p-abobrinha", name: "Bolinho de Abobrinha c/ Carne Seca", desc: "6 unidades", price: 21.00 },
+          { id: "p-batata500", name: "Batata 500g", price: 29.00 }
+        ]
+      }
+    ];
+
+    const cart = {};
+    let mode = "entrega";
+
+    const fmt = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function updateOpenStatus() {
+      const now = new Date();
+      const sp = new Date(now.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+      const day = sp.getDay(); // 0=Dom, 1=Seg, 2=Ter..6=Sab
+      const mins = sp.getHours() * 60 + sp.getMinutes();
+      const isOpen = day >= 2 && day <= 6 && mins >= (17 * 60 + 30) && mins < (22 * 60);
+      const dot = document.getElementById("open-dot");
+      const txt = document.getElementById("open-text");
+      if (isOpen) {
+        dot.classList.remove("closed");
+        txt.textContent = "Aberto agora • até 22:00";
+      } else {
+        dot.classList.add("closed");
+        txt.textContent = "Ter a Sáb • 17:30 às 22:00";
+      }
+    }
+
+    function allItemsMap() {
+      const map = {};
+      CATEGORIES.forEach(c => c.items.forEach(it => { map[it.id] = it; }));
+      return map;
+    }
+
+    function renderMenu(filter = "") {
+      const root = document.getElementById("menu-root");
+      const emptyEl = document.getElementById("empty-search");
+      root.innerHTML = "";
+      root.appendChild(emptyEl);
+
+      const q = filter.trim().toLowerCase();
+      let totalShown = 0;
+
+      CATEGORIES.forEach(cat => {
+        const matched = cat.items.filter(it =>
+          !q || it.name.toLowerCase().includes(q) || (it.desc && it.desc.toLowerCase().includes(q))
+        );
+        if (!matched.length) return;
+        totalShown += matched.length;
+
+        const sec = document.createElement("section");
+        sec.className = "cat-section";
+        sec.id = cat.id;
+
+        sec.innerHTML = `
+          <div class="cat-banner" style="background-image:url('${cat.banner}')">
+            <div class="cat-banner-inner">
+              <h2>${cat.title}</h2>
+              <p>${cat.subtitle}</p>
+            </div>
+          </div>
+          <div class="items-grid"></div>
+        `;
+
+        const grid = sec.querySelector(".items-grid");
+        matched.forEach(it => {
+          const qty = cart[it.id] || 0;
+          const card = document.createElement("div");
+          card.className = "item-card" + (qty > 0 ? " in-cart" : "");
+          card.innerHTML = `
+            <div class="item-info">
+              <p class="item-name">${it.name}</p>
+              ${it.desc ? `<p class="item-desc">${it.desc}</p>` : ""}
+              <div class="item-price">${fmt(it.price)}</div>
+            </div>
+            <div class="stepper">
+              ${qty > 0 ? `<button class="btn-step" data-act="dec" data-id="${it.id}" type="button" aria-label="Remover">−</button><span class="qty-num">${qty}</span>` : ""}
+              <button class="btn-step add" data-act="inc" data-id="${it.id}" type="button" aria-label="Adicionar">+</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        root.appendChild(sec);
+      });
+
+      if (!q) {
+        const beb = document.createElement("section");
+        beb.className = "cat-section";
+        beb.id = "cat-bebidas";
+        beb.innerHTML = `
+          <div class="cat-banner" style="background-image:url('img/chopp.jpg')">
+            <div class="cat-banner-inner">
+              <h2>Bebidas &amp; Chopp</h2>
+              <p>Double Chopp toda quinta-feira!</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <p><strong>Chopp gelado, cervejas, refrigerantes e sucos</strong> disponíveis no salão e para entrega.</p>
+            <p>Quer incluir bebidas no seu pedido? Escreva no campo <strong>Observações</strong> ao finalizar (ex.: <em>"1 Coca-Cola lata"</em>) que confirmamos o valor no WhatsApp.</p>
+          </div>
+        `;
+        root.appendChild(beb);
+      }
+
+      emptyEl.style.display = totalShown === 0 ? "block" : "none";
+    }
+
+    function updateCartUI() {
+      const map = allItemsMap();
+      let count = 0;
+      let total = 0;
+      Object.entries(cart).forEach(([id, q]) => {
+        if (q > 0 && map[id]) {
+          count += q;
+          total += map[id].price * q;
+        }
+      });
+
+      const bar = document.getElementById("cart-bar");
+      bar.classList.toggle("visible", count > 0);
+      document.getElementById("bar-count").textContent = count === 1 ? "1 item" : `${count} itens`;
+      document.getElementById("bar-total").textContent = fmt(total);
+      document.getElementById("modal-total").textContent = fmt(total);
+
+      const list = document.getElementById("cart-list");
+      list.innerHTML = "";
+      Object.entries(cart).forEach(([id, q]) => {
+        if (q <= 0 || !map[id]) return;
+        const it = map[id];
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div><strong>${q}x ${it.name}</strong><div style="font-size:12px;color:var(--muted)">${fmt(it.price * q)}</div></div>
+          <div class="stepper">
+            <button class="btn-step" data-act="dec" data-id="${id}" type="button">−</button>
+            <span class="qty-num">${q}</span>
+            <button class="btn-step add" data-act="inc" data-id="${id}" type="button">+</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderMenu(document.getElementById("search-input").value);
+      updateCartUI();
+      if (Object.keys(cart).length === 0) {
+        document.getElementById("cart-modal").classList.remove("open");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-act]");
+      if (btn) {
+        changeQty(btn.dataset.id, btn.dataset.act === "inc" ? 1 : -1);
+      }
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      renderMenu(e.target.value);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    const modal = document.getElementById("cart-modal");
+    document.getElementById("open-cart-btn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-cart-btn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        document.getElementById("entrega-fields").style.display = mode === "entrega" ? "block" : "none";
+        document.getElementById("taxa-note").style.display = mode === "entrega" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("pag-select").addEventListener("change", (e) => {
+      document.getElementById("troco-field").style.display = e.target.value === "Dinheiro" ? "block" : "none";
+    });
+
+    document.getElementById("send-wpp-btn").addEventListener("click", () => {
+      const err = document.getElementById("err-msg");
+      err.style.display = "none";
+
+      const nome = document.getElementById("nome-input").value.trim();
+      const end = document.getElementById("end-input").value.trim();
+      const comp = document.getElementById("comp-input").value.trim();
+      const obs = document.getElementById("obs-input").value.trim();
+      const pag = document.getElementById("pag-select").value;
+      const troco = document.getElementById("troco-input").value.trim();
+
+      if (!nome) {
+        err.textContent = "Por favor, informe seu nome.";
+        err.style.display = "block";
+        return;
+      }
+      if (mode === "entrega" && !end) {
+        err.textContent = "Por favor, informe o endereço para entrega.";
+        err.style.display = "block";
+        return;
+      }
+
+      const map = allItemsMap();
+      let total = 0;
+      const lines = ["*NOVO PEDIDO — REAL ESPETARIA*", ""];
+      Object.entries(cart).forEach(([id, q]) => {
+        if (q > 0 && map[id]) {
+          const it = map[id];
+          const sub = it.price * q;
+          total += sub;
+          lines.push(`• ${q}x ${it.name} — ${fmt(sub)}`);
+        }
+      });
+
+      lines.push("", `*Subtotal:* ${fmt(total)}`);
+      if (obs) lines.push(`*Observações:* ${obs}`);
+      lines.push("");
+      lines.push(`*Cliente:* ${nome}`);
+      if (mode === "entrega") {
+        lines.push(`*Recebimento:* Entrega (Delivery)`);
+        lines.push(`*Endereço:* ${end}${comp ? " (" + comp + ")" : ""}`);
+        lines.push(`*Taxa de entrega:* A confirmar`);
+      } else {
+        lines.push(`*Recebimento:* Retirar no balcão`);
+      }
+      lines.push(`*Pagamento:* ${pag}${pag === "Dinheiro" && troco ? " — " + troco : ""}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    });
+
+    updateOpenStatus();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
