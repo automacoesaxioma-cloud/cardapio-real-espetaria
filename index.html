@@ -803,30 +803,29 @@
 
       const map = allItemsMap();
       let total = 0;
-      const lines = ["*NOVO PEDIDO — REAL ESPETARIA*", ""];
+      const lines = ["*NOVO PEDIDO - REAL ESPETARIA*", "", "*Itens:*"];
       Object.entries(cart).forEach(([id, q]) => {
         if (q > 0 && map[id]) {
           const it = map[id];
           const sub = it.price * q;
           total += sub;
-          lines.push(`• ${q}x ${it.name} — ${fmt(sub)}`);
+          lines.push(`${q}x ${it.name} (${fmt(sub)})`);
         }
       });
 
       lines.push("", `*Subtotal:* ${fmt(total)}`);
-      if (obs) lines.push(`*Observações:* ${obs}`);
+      if (obs) lines.push(`*Obs:* ${obs}`);
       lines.push("");
       lines.push(`*Cliente:* ${nome}`);
       if (mode === "entrega") {
-        lines.push(`*Recebimento:* Entrega (Delivery)`);
-        lines.push(`*Endereço:* ${end}${comp ? " (" + comp + ")" : ""}`);
+        lines.push(`*Entrega:* ${end}${comp ? " (" + comp + ")" : ""}`);
         lines.push(`*Taxa de entrega:* A confirmar`);
       } else {
-        lines.push(`*Recebimento:* Retirar no balcão`);
+        lines.push(`*Retirada:* No balcão`);
       }
-      lines.push(`*Pagamento:* ${pag}${pag === "Dinheiro" && troco ? " — " + troco : ""}`);
+      lines.push(`*Pagamento:* ${pag}${pag === "Dinheiro" && troco ? " (" + troco + ")" : ""}`);
 
-      const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUM}&text=${encodeURIComponent(lines.join("\r\n"))}`;
       window.open(url, "_blank");
     });
 
